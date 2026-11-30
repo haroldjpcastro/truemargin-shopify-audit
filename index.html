@@ -1976,11 +1976,48 @@
         showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
       }
 
+      // Theme Engine: System (default) -> Dark -> Light
+      const THEME_MODES = ['system', 'dark', 'light'];
+      const THEME_ICONS = {
+        system: '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
+        dark: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+        light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+      };
+      const sysMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+      let themeMode = 'system';
+      try {
+        const saved = localStorage.getItem('truemargin_theme');
+        if (THEME_MODES.includes(saved)) themeMode = saved;
+      } catch (_) {}
+
+      function applyTheme(mode) {
+        themeMode = mode;
+        const resolved = mode === 'system' ? (sysMedia && sysMedia.matches ? 'light' : 'dark') : mode;
+        document.documentElement.setAttribute('data-theme', resolved);
+        const btn = document.getElementById('btnTheme');
+        const icon = document.getElementById('themeIcon');
+        if (icon) icon.innerHTML = THEME_ICONS[mode];
+        if (btn) {
+          const label = mode === 'system' ? `System (${resolved})` : mode.charAt(0).toUpperCase() + mode.slice(1);
+          btn.title = `Theme: ${label} — click to switch`;
+          btn.setAttribute('aria-label', `Theme: ${label}`);
+        }
+        try { localStorage.setItem('truemargin_theme', mode); } catch (_) {}
+      }
+
+      if (sysMedia && sysMedia.addEventListener) {
+        sysMedia.addEventListener('change', () => {
+          if (themeMode === 'system') applyTheme('system');
+        });
+      }
+      applyTheme(themeMode);
+
       // Event Bindings
       document.getElementById('btnTheme').addEventListener('click', () => {
-        const html = document.documentElement;
-        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
+        const next = THEME_MODES[(THEME_MODES.indexOf(themeMode) + 1) % THEME_MODES.length];
+        applyTheme(next);
+        const resolved = document.documentElement.getAttribute('data-theme');
+        showToast(next === 'system' ? `Theme: System (${resolved})` : `Theme: ${next.charAt(0).toUpperCase() + next.slice(1)}`);
       });
 
       document.getElementById('btnSample').addEventListener('click', () => {
