@@ -3,7 +3,7 @@
 > **Deterministic, 100% client-side Shopify profit forensics & store truth audit.**  
 > Built to solve what Shopify Sidekick and native Shopify Analytics still miss in late 2026—with zero backend, zero API tokens, and zero customer PII leaving your browser.
 
-**Live App (GitHub Pages):** https://haroldjp89.github.io/truemargin-shopify-audit/  
+**Live App (GitHub Pages):** https://haroldjpcastro.github.io/truemargin-shopify-audit/  
 **Live App (Google Apps Script Mirror):** https://script.google.com/macros/s/AKfycbyjNY33jSha-AC87jCEfj1p3zKi_Jxr_fYKBTqBmib8h6mM5T1otrQar89HPWuTr1g_/exec
 
 ---
