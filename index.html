@@ -1254,28 +1254,28 @@
         'Phone', 'Receipt Number'
       ]);
 
-      // Realistic SKU catalog modeled on real DTC skincare export (orders_export_2.csv)
+      // Generic fictional DTC skincare catalog for anonymized demo dataset
       const SAMPLE_CATALOG = [
-        { sku: 'FRBA06030', name: 'Magic Wrinkle Eraser Night Balm', price: 34.85, cogs: 7.90, weight: 28 },
-        { sku: 'FRBA02030', name: 'Anti-Age & Insane Glow Day Balm', price: 28.05, cogs: 6.40, weight: 16 },
-        { sku: 'FRRIT0104', name: 'The Complete System for Mature Skin', price: 128.83, cogs: 26.50, weight: 15 },
-        { sku: 'FRBA03015', name: 'Hyper Potent Dark Circles Eye Balm', price: 48.30, cogs: 9.80, weight: 8 },
-        { sku: 'FRBA07030', name: 'Magic Revive & Glow Day Balm', price: 33.15, cogs: 7.20, weight: 7 },
-        { sku: 'FRBA05100', name: 'Ultra-Fast Relief Balm (100ml)', price: 41.30, cogs: 9.10, weight: 7 },
-        { sku: 'FRBA01030', name: 'Instant Rosacea & Redness Stopper', price: 27.43, cogs: 6.10, weight: 6 },
-        { sku: 'FRRIT0403', name: 'Complete System for Mature Hair & Scalp', price: 77.88, cogs: 18.40, weight: 5 },
-        { sku: 'FRBA04030', name: 'Joint & Muscle Healing Balm', price: 39.00, cogs: 8.20, weight: 4 },
-        { sku: 'FRGIFT05',  name: 'Recurring Order Gift (Worth $24)', price: 0.00, cogs: 0.00, weight: 4 }
+        { sku: 'SKN-BALM-01', name: 'Barrier Repair Night Balm', price: 34.85, cogs: 7.90, weight: 28 },
+        { sku: 'SKN-SERM-02', name: 'Vitamin C Radiance Serum', price: 28.05, cogs: 6.40, weight: 16 },
+        { sku: 'SKN-KIT-03',  name: 'Complete Daily Hydration Kit', price: 128.83, cogs: 26.50, weight: 15 },
+        { sku: 'SKN-EYE-04',  name: 'Peptide Brightening Eye Cream', price: 48.30, cogs: 9.80, weight: 8 },
+        { sku: 'SKN-DAY-05',  name: 'Ceramide Dewy Day Moisturizer', price: 33.15, cogs: 7.20, weight: 7 },
+        { sku: 'SKN-BODY-06', name: 'Soothing Oat Body Balm (100ml)', price: 41.30, cogs: 9.10, weight: 7 },
+        { sku: 'SKN-CALM-07', name: 'Niacinamide Calming Gel', price: 27.43, cogs: 6.10, weight: 6 },
+        { sku: 'SKN-HAIR-08', name: 'Botanical Scalp & Hair Ritual', price: 77.88, cogs: 18.40, weight: 5 },
+        { sku: 'SKN-MASK-09', name: 'Overnight Recovery Clay Mask', price: 39.00, cogs: 8.20, weight: 4 },
+        { sku: 'SKN-GIFT-00', name: 'Complimentary Travel Mini (Gift)', price: 0.00, cogs: 0.00, weight: 4 }
       ];
 
       const SAMPLE_DISCOUNTS = [
         { code: '', pct: 0, weight: 58 },
-        { code: 'COMEBACK15', pct: 0.15, weight: 14 },
-        { code: 'FROYA10', pct: 0.10, weight: 11 },
-        { code: 'THANKYOU15', pct: 0.15, weight: 7 },
-        { code: 'GIFTS10', pct: 0.10, weight: 5 },
-        { code: 'MEMORIAL', pct: 0.20, weight: 3 },
-        { code: 'SURVEY30', pct: 0.30, weight: 2 }
+        { code: 'WELCOME15', pct: 0.15, weight: 14 },
+        { code: 'GLOW10', pct: 0.10, weight: 11 },
+        { code: 'VIP15', pct: 0.15, weight: 7 },
+        { code: 'BUNDLE10', pct: 0.10, weight: 5 },
+        { code: 'SEASONAL20', pct: 0.20, weight: 3 },
+        { code: 'FLASH30', pct: 0.30, weight: 2 }
       ];
 
       const state = {
@@ -1380,7 +1380,7 @@
           }
 
           orders.push({
-            orderId: `#FO${950000 + i}`,
+            orderId: `#TM${104000 + i}`,
             date: dateStr,
             channel,
             discountCode: disc.code,
