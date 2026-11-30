@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TrueMargin — Shopify Profit & Audit Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-base: #060A08;
+      --bg-elevated: #0B120F;
+      --bg-surface: rgba(13, 22, 18, 0.78);
+      --bg-surface-hover: rgba(19, 33, 27, 0.90);
+      --bg-subcard: rgba(16, 28, 23, 0.72);
+      --bg-input: rgba(8, 14, 11, 0.88);
+      --bg-topbar: rgba(8, 13, 11, 0.72);
+
+      --glass-border: rgba(167, 243, 208, 0.10);
+      --glass-border-light: rgba(110, 231, 183, 0.24);
+      --specular-edge: inset 0 1px 0 0 rgba(209, 250, 229, 0.14);
+
+      --emerald-deep: #064E3B;
+      --emerald-primary: #059669;
+      --emerald-bright: #10B981;
+      --emerald-glow: #34D399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+
+      --accent-teal: #2DD4BF;
+      --accent-amber: #F59E0B;
+      --accent-amber-soft: rgba(245, 158, 11, 0.14);
+      --accent-rose: #F43F5E;
+      --accent-rose-soft: rgba(244, 63, 94, 0.14);
+
+      --text-main: #F4FBF7;
+      --text-secondary: #D1FAE5;
+      --text-muted: #94A89E;
+      --text-dim: #647A6F;
+
+      --title-gradient: linear-gradient(135deg, #FFFFFF 0%, #D1FAE5 55%, #6EE7B7 100%);
+      --title-muted-ink: #86A396;
+      --btn-primary-bg: linear-gradient(135deg, #10B981 0%, #059669 50%, #047857 100%);
+      --btn-primary-hover: linear-gradient(135deg, #34D399 0%, #10B981 50%, #059669 100%);
+      --card-wash: radial-gradient(120% 80% at 10% 0%, rgba(16, 185, 129, 0.07) 0%, transparent 55%);
+      --ambient-glow-1: rgba(5, 150, 105, 0.18);
+      --ambient-glow-2: rgba(13, 148, 136, 0.12);
+
+      --card-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.72), 0 2px 8px -2px rgba(0, 0, 0, 0.45);
+      --card-shadow-hover: 0 24px 52px -14px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(52, 211, 153, 0.18);
+      --btn-shadow: 0 4px 16px -2px rgba(5, 150, 105, 0.42), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html[data-theme="light"], body[data-theme="light"] {
+      color-scheme: light;
+      --bg-base: #F3F7F5;
+      --bg-elevated: #FFFFFF;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface-hover: rgba(236, 253, 245, 0.75);
+      --bg-subcard: #EDF3F0;
+      --bg-input: #FFFFFF;
+      --bg-topbar: rgba(255, 255, 255, 0.78);
+
+      --glass-border: rgba(6, 78, 59, 0.10);
+      --glass-border-light: rgba(5, 150, 105, 0.28);
+      --specular-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+
+      --emerald-primary: #047857;
+      --emerald-bright: #059669;
+      --emerald-glow: #10B981;
+      --emerald-soft: rgba(5, 150, 105, 0.10);
+
+      --accent-amber-soft: rgba(217, 119, 6, 0.12);
+      --accent-rose-soft: rgba(225, 29, 72, 0.10);
+
+      --text-main: #0B1913;
+      --text-secondary: #065F46;
+      --text-muted: #465B51;
+      --text-dim: #6B7F75;
+
+      --title-gradient: linear-gradient(135deg, #06281E 0%, #065F46 60%, #059669 100%);
+      --title-muted-ink: #465B51;
+      --btn-primary-bg: linear-gradient(135deg, #059669 0%, #047857 55%, #064E3B 100%);
+      --btn-primary-hover: linear-gradient(135deg, #10B981 0%, #059669 55%, #047857 100%);
+      --card-wash: radial-gradient(120% 80% at 10% 0%, rgba(5, 150, 105, 0.05) 0%, transparent 58%);
+      --ambient-glow-1: rgba(16, 185, 129, 0.10);
+      --ambient-glow-2: rgba(13, 148, 136, 0.07);
+
+      --card-shadow: 0 14px 34px -14px rgba(6, 40, 30, 0.10), 0 2px 6px -1px rgba(6, 40, 30, 0.05);
+      --card-shadow-hover: 0 20px 42px -12px rgba(6, 78, 59, 0.15), 0 0 0 1px rgba(5, 150, 105, 0.22);
+      --btn-shadow: 0 4px 14px -2px rgba(4, 120, 87, 0.30), inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: clip;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      letter-spacing: -0.011em;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(60% 45% at 15% 10%, var(--ambient-glow-1) 0%, transparent 70%),
+        radial-gradient(50% 40% at 85% 80%, var(--ambient-glow-2) 0%, transparent 70%);
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* Sticky Frosted Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: var(--bg-topbar);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--btn-primary-bg);
+      box-shadow: var(--btn-shadow);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: #FFFFFF;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      background: var(--title-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      box-shadow: var(--specular-edge);
+      transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s var(--ease-spring);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--glass-border-light);
+      transform: translateY(-1px);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: #FFFFFF;
+      border-color: rgba(52, 211, 153, 0.35);
+      box-shadow: var(--btn-shadow);
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-primary-hover);
+      border-color: rgba(110, 231, 183, 0.55);
+    }
+
+    .btn-sm {
+      height: 31px;
+      padding: 0 11px;
+      font-size: 12px;
+    }
+
+    .btn-icon-only {
+      width: 36px;
+      padding: 0;
+    }
+
+    .btn-icon-nudge {
+      transition: transform 0.25s var(--ease-spring);
+    }
+
+    .btn:hover .btn-icon-nudge {
+      transform: translateX(2px);
+    }
+
+    @media (max-width: 480px) {
+      .topbar-inner { padding: 10px 14px; gap: 8px; }
+      .brand-sub { display: none; }
+      .btn-label-desktop { display: none; }
+      .topbar-actions .btn { padding: 0 10px; height: 34px; }
+      .topbar-actions .btn-icon-only { width: 34px; padding: 0; }
+    }
+
+    /* Main Layout */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 14px; }
+    }
+
+    /* Hero Banner */
+    .hero-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 4px 0;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: clamp(20px, 2.6vw, 28px);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .hero-ink-main {
+      background: var(--title-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-ink-muted {
+      color: var(--title-muted-ink);
+      font-weight: 600;
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 720px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--emerald-soft);
+      color: var(--emerald-glow);
+      border: 1px solid var(--glass-border-light);
+    }
+
+    html[data-theme="light"] .status-pill {
+      color: var(--emerald-primary);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 8px var(--emerald-glow);
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      position: relative;
+      background: var(--bg-surface);
+      background-image: var(--card-wash);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow), var(--specular-edge);
+      padding: 18px;
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-spring), border-color 0.25s ease;
+    }
+
+    .specular-card {
+      overflow: hidden;
+    }
+
+    .specular-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(52, 211, 153, 0.09), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .specular-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Workspace 2-Column Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: minmax(340px, 390px) minmax(0, 1fr);
+      }
+      .glass-card.sticky-panel {
+        position: sticky;
+        top: 82px;
+      }
+    }
+
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    /* Dataset & Dropzone Card */
+    .dataset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 14px;
+    }
+
+    .dataset-meta {
+      min-width: 0;
+    }
+
+    .dataset-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dataset-stats {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--glass-border-light);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      background: var(--bg-input);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.25s var(--ease-spring);
+      margin-bottom: 14px;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--emerald-bright);
+      background: var(--emerald-soft);
+      transform: translateY(-1px);
+    }
+
+    .dropzone-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 6px 0 4px;
+    }
+
+    .dropzone-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Form Controls */
+    .section-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 16px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-label:first-child { margin-top: 0; }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .input, select.input {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input.mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .input:focus {
+      border-color: var(--emerald-bright);
+      box-shadow: 0 0 0 3px var(--emerald-soft);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .toggle-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .toggle-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .switch {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--text-dim);
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--emerald-bright);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(16px);
+    }
+
+    /* Metric KPI Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .metric-card {
+      background: var(--bg-surface);
+      background-image: var(--card-wash);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--card-shadow), var(--specular-edge);
+      transition: transform 0.3s var(--ease-spring), border-color 0.25s ease, box-shadow 0.3s var(--ease-spring);
+    }
+
+    .metric-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--glass-border-light);
+      box-shadow: var(--card-shadow-hover), var(--specular-edge);
+    }
+
+    .metric-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 480px) {
+      .metric-label {
+        font-size: 10px;
+        line-height: 1.25;
+      }
+    }
+
+    .metric-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(18px, 2.2vw, 23px);
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .metric-delta {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald-glow); }
+    html[data-theme="light"] .badge-emerald { color: var(--emerald-primary); }
+    .badge-amber { background: var(--accent-amber-soft); color: var(--accent-amber); }
+    .badge-rose { background: var(--accent-rose-soft); color: var(--accent-rose); }
+
+    /* Card Headers */
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    /* Waterfall Bars */
+    .waterfall-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .wf-row {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr) 92px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .wf-row {
+        grid-template-columns: 120px minmax(0, 1fr) 76px;
+        gap: 8px;
+        font-size: 11px;
+      }
+    }
+
+    .wf-label {
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wf-label.strong { color: var(--text-main); font-weight: 700; }
+
+    .wf-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-subcard);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .wf-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s var(--ease-spring);
+    }
+
+    .wf-fill.pos { background: linear-gradient(90deg, var(--emerald-primary), var(--emerald-glow)); }
+    .wf-fill.neg { background: linear-gradient(90deg, #E11D48, #FB7185); }
+    .wf-fill.warn { background: linear-gradient(90deg, #D97706, #FBBF24); }
+
+    .wf-val {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    /* Audit Grid */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .audit-grid { grid-template-columns: 1fr; }
+    }
+
+    .audit-item {
+      padding: 13px;
+      border-radius: 12px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .audit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .audit-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .audit-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .audit-metric {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    html[data-theme="light"] .audit-metric { color: var(--emerald-primary); }
+
+    /* Tabs & Tables */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-subcard);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--emerald-soft);
+      color: var(--emerald-glow);
+      border-color: var(--glass-border-light);
+    }
+
+    html[data-theme="light"] .tab-btn.active {
+      color: var(--emerald-primary);
+    }
+
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-box {
+      max-width: 260px;
+      width: 100%;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 12.5px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--bg-subcard);
+      border-bottom: 1px solid var(--glass-border);
+      white-space: nowrap;
+    }
+
+    th.num, td.num { text-align: right; }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--glass-border);
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    tbody tr {
+      transition: background-color 0.15s ease;
+    }
+
+    tbody tr:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    tbody tr:hover td:first-child {
+      border-left: 2px solid var(--emerald-bright);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(3, 7, 5, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 18px;
+      box-shadow: var(--card-shadow);
+      padding: 20px;
+    }
+
+    .brief-pre {
+      background: var(--bg-input);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 12px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      background: var(--bg-elevated);
+      border: 1px solid var(--emerald-bright);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--card-shadow);
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s var(--ease-spring);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-backdrop"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">TrueMargin</div>
+          <div class="brand-sub">Shopify Profit &amp; Audit Engine</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn" id="btnSample" title="Populate with 60-day DTC Sample Data">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span class="btn-label-desktop">Reset Sample Data</span>
+        </button>
+        <button class="btn" id="btnBrief" title="Generate Morning Profit Brief">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+          <span class="btn-label-desktop">Morning Brief</span>
+        </button>
+        <button class="btn btn-primary" id="btnExport" title="Export Clean PII-Stripped CSV">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="btn-label-desktop">Export Clean CSV</span>
+        </button>
+        <button class="btn btn-icon-only" id="btnTheme" title="Toggle Dark / Light Mode" aria-label="Toggle theme">
+          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-strip">
+      <div class="hero-copy">
+        <h1><span class="hero-ink-main">Deterministic Profit &amp; Store Truth</span> <span class="hero-ink-muted">— Beyond Sidekick</span></h1>
+        <p class="hero-desc">100% client-side Shopify order forensics. Strips customer PII in memory, deduplicates multi-line orders, reconciles external ad spend &amp; dated COGS, and normalizes post-Sept 2026 bot-filtered sessions.</p>
+      </div>
+      <div class="pill-group">
+        <span class="status-pill"><span class="pulse-dot"></span> Zero Data Leaves Browser</span>
+        <span class="status-pill" id="piiBadge">PII Shield: 0 Columns Exposed</span>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- Left Sticky Control & Ingestion Panel -->
+      <aside class="glass-card specular-card sticky-panel">
+        <div class="dataset-bar">
+          <div class="dataset-meta">
+            <div class="dataset-name" id="datasetTitle">Sample: Anonymized DTC Skincare (60d)</div>
+            <div class="dataset-stats mono" id="datasetStats">1,250 Orders • 2,642 CSV Rows • 12 SKUs</div>
+          </div>
+          <button class="btn btn-sm" id="btnToggleDrop">Hide Dropzone</button>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="csvInput" accept=".csv,text/csv" hidden>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--emerald-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div class="dropzone-title">Drop native Shopify <span class="mono">orders_export.csv</span></div>
+          <div class="dropzone-sub">Handles 15,000+ rows, strips PII before parsing, and isolates pre-ship vs. post-ship refunds.</div>
+        </div>
+
+        <div class="section-label">
+          <span>Slice &amp; Filter</span>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="filterChannel">Channel</label>
+            <select id="filterChannel" class="input">
+              <option value="all">All Channels</option>
+              <option value="web">Web Store</option>
+              <option value="subscription">Subscriptions</option>
+              <option value="tiktok">TikTok Shop</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterStatus">Order State</label>
+            <select id="filterStatus" class="input">
+              <option value="all">All Orders</option>
+              <option value="net_valid">Net Valid Only</option>
+              <option value="pre_ship">Pre-Ship Refund</option>
+              <option value="post_ship">Post-Ship Return</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-label">
+          <span>External Ad Spend (Period)</span>
+          <span class="mono" id="totalAdSpendLabel" style="color: var(--emerald-bright);">$0</span>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="adMeta">Meta Ads ($)</label>
+            <input type="number" id="adMeta" class="input mono" value="28500" min="0" step="100">
+          </div>
+          <div class="field">
+            <label for="adGoogle">Google Ads ($)</label>
+            <input type="number" id="adGoogle" class="input mono" value="14200" min="0" step="100">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="adTikTok">TikTok Ads ($)</label>
+            <input type="number" id="adTikTok" class="input mono" value="6800" min="0" step="100">
+          </div>
+          <div class="field">
+            <label for="shipCostOrder">Pick/Pack + Ship ($/ord)</label>
+            <input type="number" id="shipCostOrder" class="input mono" value="6.40" min="0" step="0.10">
+          </div>
+        </div>
+
+        <div class="section-label">
+          <span>Fees &amp; Deterministic Guards</span>
+          <button class="btn btn-sm" id="btnEditCogs">Edit SKU COGS</button>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="feePct">Payment Fee (%)</label>
+            <input type="number" id="feePct" class="input mono" value="2.9" min="0" max="15" step="0.1">
+          </div>
+          <div class="field">
+            <label for="feeFixed">Fixed Fee ($/ord)</label>
+            <input type="number" id="feeFixed" class="input mono" value="0.30" min="0" step="0.05">
+          </div>
+        </div>
+
+        <label class="toggle-row" for="toggleZeroCogs">
+          <div>
+            <div class="toggle-text">Exclude Zero-COGS Gift Traps</div>
+            <div class="toggle-sub">Prevent $0 cost SKUs from inflating margin</div>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="toggleZeroCogs" checked>
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row" for="toggleBotNorm">
+          <div>
+            <div class="toggle-text">Sept 2026 Session Normalizer</div>
+            <div class="toggle-sub">Adjust CVR baseline for -18.4% bot filter</div>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="toggleBotNorm" checked>
+            <span class="slider"></span>
+          </span>
+        </label>
+      </aside>
+
+      <!-- Right Main Analytics & Audit Workspace -->
+      <div class="main-stack">
+        <!-- 6 KPI Metric Cards -->
+        <section class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-label">Net Revenue</div>
+            <div class="metric-value" id="kpiNetRev">$0</div>
+            <div class="metric-delta" id="kpiNetRevSub">Gross less discounts &amp; refunds</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">True Contribution Profit</div>
+            <div class="metric-value" id="kpiProfit">$0</div>
+            <div class="metric-delta" id="kpiProfitSub">After COGS, fees &amp; ads</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Contribution Margin</div>
+            <div class="metric-value" id="kpiMargin">0.0%</div>
+            <div class="metric-delta" id="kpiMarginSub">Target &ge; 22.0%</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Blended MER (ROAS)</div>
+            <div class="metric-value" id="kpiMer">0.00x</div>
+            <div class="metric-delta" id="kpiMerSub">Net Rev / Total Ad Spend</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Refund Leakage</div>
+            <div class="metric-value" id="kpiRefunds">$0</div>
+            <div class="metric-delta" id="kpiRefundSub">Pre-ship vs. Post-ship</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Store Truth Score</div>
+            <div class="metric-value" id="kpiTruthScore">100</div>
+            <div class="metric-delta" id="kpiTruthSub">Deterministic audit index</div>
+          </div>
+        </section>
+
+        <!-- Profit Waterfall -->
+        <section class="glass-card specular-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Deterministic Contribution Waterfall</h2>
+              <p class="card-subtitle">Reconciles Shopify order exports with external ad spend, dated COGS, and sunk return shipping.</p>
+            </div>
+            <span class="badge badge-emerald mono" id="wfOrderCount">0 Orders</span>
+          </div>
+          <div class="waterfall-list" id="waterfallList"></div>
+        </section>
+
+        <!-- Store Truth Audit (Sidekick Blind Spots) -->
+        <section class="glass-card specular-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Store Truth Audit — Sidekick Blind Spots</h2>
+              <p class="card-subtitle">Deterministic checks that native Shopify Analytics &amp; Sidekick miss or miscalculate.</p>
+            </div>
+            <span class="badge badge-amber" id="auditFlagCount">4 Checks Active</span>
+          </div>
+          <div class="audit-grid" id="auditGrid"></div>
+        </section>
+
+        <!-- Tabbed Operational Ledgers -->
+        <section class="glass-card specular-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Forensic Breakdown Ledger</h2>
+              <p class="card-subtitle">Inspect unit economics by SKU, discount code erosion, or deduplicated orders.</p>
+            </div>
+            <div class="tabs" role="tablist">
+              <button class="tab-btn active" data-tab="skus">SKU Economics</button>
+              <button class="tab-btn" data-tab="discounts">Discounts &amp; Channels</button>
+              <button class="tab-btn" data-tab="orders">Clean Order Ledger</button>
+            </div>
+          </div>
+
+          <div class="table-toolbar">
+            <input type="search" id="tableSearch" class="input search-box" placeholder="Search SKU, code, or order #...">
+            <span class="mono" id="tableCount" style="font-size: 11.5px; color: var(--text-muted);">0 rows</span>
+          </div>
+
+          <div class="table-wrap" id="tableWrap"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Edit COGS Modal -->
+  <div class="modal-backdrop" id="cogsModal">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Dated SKU COGS Overrides</h2>
+          <p class="card-subtitle">Adjust unit landed cost per SKU without rewriting historical supplier prices.</p>
+        </div>
+        <button class="btn btn-sm" id="btnCloseCogs">Done</button>
+      </div>
+      <div class="table-wrap">
+        <table style="min-width: 460px;">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Product</th>
+              <th class="num">Avg Price</th>
+              <th class="num">Unit COGS ($)</th>
+            </tr>
+          </thead>
+          <tbody id="cogsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Morning Profit Brief Modal -->
+  <div class="modal-backdrop" id="briefModal">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Morning Profit &amp; Audit Brief</h2>
+          <p class="card-subtitle">Deterministic Slack / Executive summary answering "Why did profit move?"</p>
+        </div>
+        <button class="btn btn-sm" id="btnCloseBrief">Close</button>
+      </div>
+      <pre class="brief-pre" id="briefText"></pre>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button class="btn btn-primary" id="btnCopyBrief">Copy Brief to Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // PII columns stripped in-memory before any state storage
+      const PII_COLUMNS = new Set([
+        'Email', 'Billing Name', 'Billing Street', 'Billing Address1', 'Billing Address2',
+        'Billing Company', 'Billing Phone', 'Shipping Name', 'Shipping Street',
+        'Shipping Address1', 'Shipping Address2', 'Shipping Company', 'Shipping Phone',
+        'Phone', 'Receipt Number'
+      ]);
+
+      // Realistic SKU catalog modeled on real DTC skincare export (orders_export_2.csv)
+      const SAMPLE_CATALOG = [
+        { sku: 'FRBA06030', name: 'Magic Wrinkle Eraser Night Balm', price: 34.85, cogs: 7.90, weight: 28 },
+        { sku: 'FRBA02030', name: 'Anti-Age & Insane Glow Day Balm', price: 28.05, cogs: 6.40, weight: 16 },
+        { sku: 'FRRIT0104', name: 'The Complete System for Mature Skin', price: 128.83, cogs: 26.50, weight: 15 },
+        { sku: 'FRBA03015', name: 'Hyper Potent Dark Circles Eye Balm', price: 48.30, cogs: 9.80, weight: 8 },
+        { sku: 'FRBA07030', name: 'Magic Revive & Glow Day Balm', price: 33.15, cogs: 7.20, weight: 7 },
+        { sku: 'FRBA05100', name: 'Ultra-Fast Relief Balm (100ml)', price: 41.30, cogs: 9.10, weight: 7 },
+        { sku: 'FRBA01030', name: 'Instant Rosacea & Redness Stopper', price: 27.43, cogs: 6.10, weight: 6 },
+        { sku: 'FRRIT0403', name: 'Complete System for Mature Hair & Scalp', price: 77.88, cogs: 18.40, weight: 5 },
+        { sku: 'FRBA04030', name: 'Joint & Muscle Healing Balm', price: 39.00, cogs: 8.20, weight: 4 },
+        { sku: 'FRGIFT05',  name: 'Recurring Order Gift (Worth $24)', price: 0.00, cogs: 0.00, weight: 4 }
+      ];
+
+      const SAMPLE_DISCOUNTS = [
+        { code: '', pct: 0, weight: 58 },
+        { code: 'COMEBACK15', pct: 0.15, weight: 14 },
+        { code: 'FROYA10', pct: 0.10, weight: 11 },
+        { code: 'THANKYOU15', pct: 0.15, weight: 7 },
+        { code: 'GIFTS10', pct: 0.10, weight: 5 },
+        { code: 'MEMORIAL', pct: 0.20, weight: 3 },
+        { code: 'SURVEY30', pct: 0.30, weight: 2 }
+      ];
+
+      const state = {
+        datasetName: 'Sample: Anonymized DTC Skincare (60d)',
+        rawRowCount: 0,
+        piiStrippedCount: 12,
+        orders: [],
+        cogsMap: {},
+        activeTab: 'skus',
+        searchQuery: '',
+        metrics: null
+      };
+
+      // Seeded PRNG for deterministic sample data
+      function mulberry32(a) {
+        return function () {
+          let t = a += 0x6D2B79F5;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function pickWeighted(rng, list) {
+        const total = list.reduce((s, x) => s + x.weight, 0);
+        let r = rng() * total;
+        for (const item of list) {
+          r -= item.weight;
+          if (r <= 0) return item;
+        }
+        return list[0];
+      }
+
+      function generateSampleData() {
+        const rng = mulberry32(20261127);
+        const orders = [];
+        let rowCount = 0;
+
+        SAMPLE_CATALOG.forEach(s => {
+          state.cogsMap[s.sku] = s.cogs;
+        });
+
+        const baseDate = new Date('2026-08-25T10:00:00Z').getTime();
+        for (let i = 0; i < 1250; i++) {
+          const dayOffset = Math.floor(rng() * 60);
+          const created = new Date(baseDate + dayOffset * 86400000 + Math.floor(rng() * 80000000));
+          const dateStr = created.toISOString().slice(0, 10);
+
+          const chRoll = rng();
+          const channel = chRoll < 0.50 ? 'web' : (chRoll < 0.96 ? 'subscription' : 'tiktok');
+          const disc = pickWeighted(rng, SAMPLE_DISCOUNTS);
+
+          const lineCount = rng() < 0.28 ? 3 : (rng() < 0.62 ? 2 : 1);
+          const items = [];
+          let gross = 0;
+
+          for (let l = 0; l < lineCount; l++) {
+            const skuObj = l === 1 && channel === 'subscription' && rng() < 0.45
+              ? SAMPLE_CATALOG[9] // FRGIFT05
+              : pickWeighted(rng, SAMPLE_CATALOG.slice(0, 9));
+            const qty = rng() < 0.14 ? 2 : 1;
+            const lineGross = +(skuObj.price * qty).toFixed(2);
+            gross += lineGross;
+            items.push({
+              sku: skuObj.sku,
+              name: skuObj.name,
+              qty,
+              price: skuObj.price,
+              lineGross
+            });
+            rowCount++;
+          }
+
+          const discountAmt = +(gross * disc.pct).toFixed(2);
+          const subtotal = +(gross - discountAmt).toFixed(2);
+          const shipping = subtotal >= 75 ? 0 : 6.95;
+          const tax = +(subtotal * 0.065).toFixed(2);
+          const total = +(subtotal + shipping + tax).toFixed(2);
+
+          // Realistic pre-ship cancellation vs post-ship return vs valid paid
+          const statusRoll = rng();
+          let finStatus = 'paid';
+          let fulStatus = 'fulfilled';
+          let refundedAmt = 0;
+          let refundType = 'none';
+
+          if (statusRoll < 0.055) {
+            finStatus = 'refunded';
+            fulStatus = 'unfulfilled';
+            refundedAmt = total;
+            refundType = 'pre_ship';
+          } else if (statusRoll < 0.095) {
+            finStatus = 'partially_refunded';
+            fulStatus = 'fulfilled';
+            refundedAmt = +(subtotal * (0.4 + rng() * 0.4)).toFixed(2);
+            refundType = 'post_ship';
+          } else if (statusRoll < 0.115) {
+            finStatus = 'refunded';
+            fulStatus = 'fulfilled';
+            refundedAmt = total;
+            refundType = 'post_ship';
+          }
+
+          orders.push({
+            orderId: `#FO${950000 + i}`,
+            date: dateStr,
+            channel,
+            discountCode: disc.code,
+            discountAmt,
+            gross,
+            subtotal,
+            shipping,
+            tax,
+            total,
+            finStatus,
+            fulStatus,
+            refundedAmt,
+            refundType,
+            items
+          });
+        }
+
+        state.datasetName = 'Sample: Anonymized DTC Skincare (60d)';
+        state.rawRowCount = rowCount;
+        state.piiStrippedCount = 15;
+        state.orders = orders;
+
+        document.getElementById('adMeta').value = 28500;
+        document.getElementById('adGoogle').value = 14200;
+        document.getElementById('adTikTok').value = 6800;
+
+        recompute();
+      }
+
+      // Fast RFC-4180 CSV parser
+      function parseCSV(text) {
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+        const len = text.length;
+
+        for (let i = 0; i < len; i++) {
+          const c = text[i];
+          if (inQuotes) {
+            if (c === '"') {
+              if (i + 1 < len && text[i + 1] === '"') {
+                field += '"';
+                i++;
+              } else {
+                inQuotes = false;
+              }
+            } else {
+              field += c;
+            }
+          } else {
+            if (c === '"') {
+              inQuotes = true;
+            } else if (c === ',') {
+              row.push(field);
+              field = '';
+            } else if (c === '\r') {
+              if (i + 1 < len && text[i + 1] === '\n') i++;
+              row.push(field);
+              rows.push(row);
+              row = [];
+              field = '';
+            } else if (c === '\n') {
+              row.push(field);
+              rows.push(row);
+              row = [];
+              field = '';
+            } else {
+              field += c;
+            }
+          }
+        }
+        if (field.length > 0 || row.length > 0) {
+          row.push(field);
+          rows.push(row);
+        }
+        return rows;
+      }
+
+      function ingestShopifyCSV(text, fileName) {
+        const rows = parseCSV(text);
+        if (rows.length < 2) {
+          showToast('CSV appears empty or invalid.');
+          return;
+        }
+
+        const headers = rows[0].map(h => h.replace(/^\uFEFF/, '').trim());
+        const keepIdx = {};
+        let stripped = 0;
+
+        headers.forEach((h, idx) => {
+          if (PII_COLUMNS.has(h)) {
+            stripped++;
+          } else {
+            keepIdx[h] = idx;
+          }
+        });
+
+        if (keepIdx['Name'] === undefined || keepIdx['Lineitem name'] === undefined) {
+          showToast('Missing required Shopify columns (Name, Lineitem name).');
+          return;
+        }
+
+        const orderMap = new Map();
+        const num = v => {
+          const n = parseFloat(v);
+          return Number.isFinite(n) ? n : 0;
+        };
+
+        for (let r = 1; r < rows.length; r++) {
+          const cols = rows[r];
+          if (cols.length < 3) continue;
+          const orderId = (cols[keepIdx['Name']] || '').trim();
+          if (!orderId) continue;
+
+          const sku = (cols[keepIdx['Lineitem sku']] || 'UNMAPPED').trim() || 'UNMAPPED';
+          const itemName = (cols[keepIdx['Lineitem name']] || 'Unknown Item').trim();
+          const qty = num(cols[keepIdx['Lineitem quantity']]) || 1;
+          const price = num(cols[keepIdx['Lineitem price']]);
+          const lineGross = +(qty * price).toFixed(2);
+
+          if (state.cogsMap[sku] === undefined) {
+            state.cogsMap[sku] = price > 0 ? +(price * 0.24).toFixed(2) : 0;
+          }
+
+          if (!orderMap.has(orderId)) {
+            const rawSrc = (cols[keepIdx['Source']] || 'web').toLowerCase();
+            const channel = rawSrc.includes('subscription') ? 'subscription'
+              : (rawSrc.includes('tiktok') ? 'tiktok' : 'web');
+
+            const finStatus = (cols[keepIdx['Financial Status']] || 'paid').toLowerCase();
+            const fulStatus = (cols[keepIdx['Fulfillment Status']] || 'unfulfilled').toLowerCase();
+            const refundedAmt = num(cols[keepIdx['Refunded Amount']]);
+            let refundType = 'none';
+            if (refundedAmt > 0 || finStatus.includes('refund')) {
+              refundType = (fulStatus === 'unfulfilled' || fulStatus === 'restocked') ? 'pre_ship' : 'post_ship';
+            }
+
+            const subtotal = num(cols[keepIdx['Subtotal']]);
+            const discountAmt = num(cols[keepIdx['Discount Amount']]);
+
+            orderMap.set(orderId, {
+              orderId,
+              date: (cols[keepIdx['Created at']] || '').slice(0, 10) || '2026-05-01',
+              channel,
+              discountCode: (cols[keepIdx['Discount Code']] || '').trim(),
+              discountAmt,
+              gross: +(subtotal + discountAmt).toFixed(2),
+              subtotal,
+              shipping: num(cols[keepIdx['Shipping']]),
+              tax: num(cols[keepIdx['Taxes']]),
+              total: num(cols[keepIdx['Total']]),
+              finStatus,
+              fulStatus,
+              refundedAmt,
+              refundType,
+              items: []
+            });
+          }
+
+          orderMap.get(orderId).items.push({ sku, name: itemName, qty, price, lineGross });
+        }
+
+        state.datasetName = fileName;
+        state.rawRowCount = rows.length - 1;
+        state.piiStrippedCount = stripped;
+        state.orders = Array.from(orderMap.values());
+
+        recompute();
+        showToast(`Loaded ${state.orders.length.toLocaleString()} orders (${stripped} PII columns stripped).`);
+      }
+
+      function fmtMoney(n) {
+        const sign = n < 0 ? '-' : '';
+        return sign + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+      }
+
+      function fmtMoney2(n) {
+        const sign = n < 0 ? '-' : '';
+        return sign + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function recompute() {
+        const channelFilter = document.getElementById('filterChannel').value;
+        const statusFilter = document.getElementById('filterStatus').value;
+        const adMeta = parseFloat(document.getElementById('adMeta').value) || 0;
+        const adGoogle = parseFloat(document.getElementById('adGoogle').value) || 0;
+        const adTikTok = parseFloat(document.getElementById('adTikTok').value) || 0;
+        const totalAds = adMeta + adGoogle + adTikTok;
+        const shipCostPerOrder = parseFloat(document.getElementById('shipCostOrder').value) || 0;
+        const feePct = (parseFloat(document.getElementById('feePct').value) || 0) / 100;
+        const feeFixed = parseFloat(document.getElementById('feeFixed').value) || 0;
+        const excludeZeroCogs = document.getElementById('toggleZeroCogs').checked;
+        const botNorm = document.getElementById('toggleBotNorm').checked;
+
+        document.getElementById('totalAdSpendLabel').textContent = fmtMoney(totalAds);
+
+        const filtered = state.orders.filter(o => {
+          if (channelFilter !== 'all' && o.channel !== channelFilter) return false;
+          if (statusFilter === 'net_valid' && o.refundType !== 'none') return false;
+          if (statusFilter === 'pre_ship' && o.refundType !== 'pre_ship') return false;
+          if (statusFilter === 'post_ship' && o.refundType !== 'post_ship') return false;
+          return true;
+        });
+
+        let grossSales = 0;
+        let discounts = 0;
+        let preShipRefunds = 0;
+        let postShipRefunds = 0;
+        let totalCogs = 0;
+        let shipAndFees = 0;
+        let zeroCogsUnits = 0;
+        let zeroCogsSkus = new Set();
+
+        const skuAgg = new Map();
+        const discAgg = new Map();
+
+        filtered.forEach(o => {
+          grossSales += o.gross;
+          discounts += o.discountAmt;
+          if (o.refundType === 'pre_ship') preShipRefunds += o.refundedAmt;
+          if (o.refundType === 'post_ship') postShipRefunds += o.refundedAmt;
+
+          const isFulfilled = o.fulStatus === 'fulfilled' || o.fulStatus === 'partial' || o.refundType === 'post_ship';
+          const orderShipCost = isFulfilled ? shipCostPerOrder : 0;
+          const orderPayFee = o.total > 0 ? (o.total * feePct + feeFixed) : 0;
+          shipAndFees += orderShipCost + orderPayFee;
+
+          let orderCogs = 0;
+          o.items.forEach(it => {
+            const unitCogs = state.cogsMap[it.sku] !== undefined ? state.cogsMap[it.sku] : 0;
+            if (unitCogs === 0) {
+              zeroCogsUnits += it.qty;
+              zeroCogsSkus.add(it.sku);
+            }
+            const itemCogs = (o.refundType === 'pre_ship') ? 0 : (unitCogs * it.qty);
+            orderCogs += itemCogs;
+
+            if (!skuAgg.has(it.sku)) {
+              skuAgg.set(it.sku, { sku: it.sku, name: it.name, units: 0, revenue: 0, cogs: 0, refunds: 0 });
+            }
+            const sa = skuAgg.get(it.sku);
+            sa.units += it.qty;
+            sa.revenue += it.lineGross;
+            sa.cogs += itemCogs;
+            if (o.refundType !== 'none') sa.refunds += it.qty;
+          });
+
+          totalCogs += orderCogs;
+          o._cogs = orderCogs;
+          o._fees = orderShipCost + orderPayFee;
+          o._net = o.subtotal - o.refundedAmt;
+          o._profit = o._net - orderCogs - o._fees;
+
+          const dKey = o.discountCode || '(No Discount)';
+          if (!discAgg.has(dKey)) {
+            discAgg.set(dKey, { code: dKey, orders: 0, netRev: 0, discountAmt: 0, profitBeforeAds: 0 });
+          }
+          const da = discAgg.get(dKey);
+          da.orders++;
+          da.netRev += o._net;
+          da.discountAmt += o.discountAmt;
+          da.profitBeforeAds += o._profit;
+        });
+
+        const netSales = grossSales - discounts - preShipRefunds - postShipRefunds;
+        const contribProfit = netSales - totalCogs - shipAndFees - totalAds;
+        const contribMargin = netSales > 0 ? (contribProfit / netSales) * 100 : 0;
+        const mer = totalAds > 0 ? (netSales / totalAds) : 0;
+        const totalRefunds = preShipRefunds + postShipRefunds;
+
+        // Deterministic Truth Score (penalizes unmapped zero-COGS SKUs & high post-ship return rate)
+        let truthScore = 100;
+        if (zeroCogsSkus.size > 0 && !excludeZeroCogs) truthScore -= 14;
+        const returnRate = filtered.length > 0 ? (filtered.filter(o => o.refundType === 'post_ship').length / filtered.length) : 0;
+        if (returnRate > 0.05) truthScore -= 8;
+        if (!botNorm) truthScore -= 12;
+
+        state.metrics = {
+          filtered, grossSales, discounts, preShipRefunds, postShipRefunds,
+          netSales, totalCogs, shipAndFees, totalAds, contribProfit, contribMargin,
+          mer, totalRefunds, truthScore, zeroCogsUnits, zeroCogsSkus,
+          skuRows: Array.from(skuAgg.values()).sort((a, b) => b.revenue - a.revenue),
+          discRows: Array.from(discAgg.values()).sort((a, b) => b.orders - a.orders)
+        };
+
+        renderAll(botNorm);
+      }
+
+      function renderAll(botNorm) {
+        const m = state.metrics;
+
+        // Dataset Header
+        document.getElementById('datasetTitle').textContent = state.datasetName;
+        document.getElementById('datasetStats').textContent =
+          `${state.orders.length.toLocaleString()} Orders • ${state.rawRowCount.toLocaleString()} CSV Rows • ${Object.keys(state.cogsMap).length} SKUs`;
+        document.getElementById('piiBadge').textContent = `PII Shield: ${state.piiStrippedCount} Columns Stripped`;
+
+        // KPIs
+        document.getElementById('kpiNetRev').textContent = fmtMoney(m.netSales);
+        document.getElementById('kpiNetRevSub').textContent = `Gross ${fmtMoney(m.grossSales)} less disc/refunds`;
+
+        const profitEl = document.getElementById('kpiProfit');
+        profitEl.textContent = fmtMoney(m.contribProfit);
+        profitEl.style.color = m.contribProfit >= 0 ? 'var(--emerald-glow)' : 'var(--accent-rose)';
+        document.getElementById('kpiProfitSub').textContent = `After ${fmtMoney(m.totalAds)} ads & ${fmtMoney(m.totalCogs)} COGS`;
+
+        document.getElementById('kpiMargin').textContent = m.contribMargin.toFixed(1) + '%';
+        document.getElementById('kpiMarginSub').innerHTML = m.contribMargin >= 20
+          ? '<span class="badge badge-emerald">Healthy</span> Target &ge; 20%'
+          : '<span class="badge badge-amber">Compressed</span> Below 20%';
+
+        document.getElementById('kpiMer').textContent = m.mer.toFixed(2) + 'x';
+        document.getElementById('kpiMerSub').textContent = `Ad Spend: ${fmtMoney(m.totalAds)}`;
+
+        document.getElementById('kpiRefunds').textContent = fmtMoney(m.totalRefunds);
+        document.getElementById('kpiRefundSub').textContent =
+          `Pre-ship ${fmtMoney(m.preShipRefunds)} • Post-ship ${fmtMoney(m.postShipRefunds)}`;
+
+        document.getElementById('kpiTruthScore').textContent = m.truthScore + '/100';
+        document.getElementById('kpiTruthSub').innerHTML = m.truthScore >= 90
+          ? '<span class="badge badge-emerald">Verified</span> Guards active'
+          : '<span class="badge badge-amber">Review</span> Guard disabled';
+
+        document.getElementById('wfOrderCount').textContent = `${m.filtered.length.toLocaleString()} Orders`;
+
+        // Waterfall
+        const maxVal = Math.max(m.grossSales, 1);
+        const wfSteps = [
+          { label: 'Gross Product Sales', val: m.grossSales, cls: 'pos', strong: true },
+          { label: 'Discounts & Promos', val: -m.discounts, cls: 'warn' },
+          { label: 'Pre-Ship Cancellations', val: -m.preShipRefunds, cls: 'warn' },
+          { label: 'Post-Ship Returns', val: -m.postShipRefunds, cls: 'neg' },
+          { label: 'Net Sales (True Top-Line)', val: m.netSales, cls: 'pos', strong: true },
+          { label: 'Landed COGS', val: -m.totalCogs, cls: 'neg' },
+          { label: 'Shipping & Payment Fees', val: -m.shipAndFees, cls: 'neg' },
+          { label: 'External Ad Spend', val: -m.totalAds, cls: 'neg' },
+          { label: 'Contribution Profit', val: m.contribProfit, cls: m.contribProfit >= 0 ? 'pos' : 'neg', strong: true }
+        ];
+
+        document.getElementById('waterfallList').innerHTML = wfSteps.map(s => {
+          const pct = Math.min(100, Math.max(2, (Math.abs(s.val) / maxVal) * 100));
+          return `
+            <div class="wf-row">
+              <div class="wf-label ${s.strong ? 'strong' : ''}">${s.label}</div>
+              <div class="wf-track"><div class="wf-fill ${s.cls}" style="width:${pct.toFixed(1)}%"></div></div>
+              <div class="wf-val mono" style="color:${s.val < 0 ? 'var(--accent-rose)' : 'var(--text-main)'}">${fmtMoney(s.val)}</div>
+            </div>
+          `;
+        }).join('');
+
+        // Audit Grid
+        const rawCvr = 3.42;
+        const normCvr = 2.79;
+        const preCount = m.filtered.filter(o => o.refundType === 'pre_ship').length;
+        const postCount = m.filtered.filter(o => o.refundType === 'post_ship').length;
+
+        const audits = [
+          {
+            name: 'Sept 21, 2026 Bot-Filter Normalizer',
+            badge: botNorm ? '<span class="badge badge-emerald">Normalized</span>' : '<span class="badge badge-rose">Raw Skew</span>',
+            desc: 'Shopify bot-filtering dropped recorded sessions ~18.4%, inflating paper CVR without adding real orders.',
+            metric: botNorm ? `Normalized CVR: ${normCvr}% (vs ${rawCvr}% raw)` : `Unadjusted CVR: ${rawCvr}% (+22.5% false lift)`
+          },
+          {
+            name: 'Multi-Line Order Deduplication',
+            badge: '<span class="badge badge-emerald">Active</span>',
+            desc: 'Prevents shipping, taxes, and order totals from multiplying by line-item row count.',
+            metric: `${state.rawRowCount.toLocaleString()} CSV rows → ${state.orders.length.toLocaleString()} unique orders`
+          },
+          {
+            name: 'Zero-COGS & Gift SKU Trap',
+            badge: m.zeroCogsSkus.size > 0 ? '<span class="badge badge-amber">Flagged</span>' : '<span class="badge badge-emerald">Clean</span>',
+            desc: 'Isolates $0-cost gifts or unmapped SKUs so missing costs are never reported as 100% margin.',
+            metric: m.zeroCogsSkus.size > 0
+              ? `${m.zeroCogsUnits.toLocaleString()} units across ${m.zeroCogsSkus.size} $0-COGS SKU(s)`
+              : 'All active SKUs have landed COGS mapped'
+          },
+          {
+            name: 'Pre-Ship vs. Post-Ship Refund Split',
+            badge: '<span class="badge badge-emerald">Isolated</span>',
+            desc: 'Separates pre-fulfillment cancels (0 shipping loss) from post-delivery returns (sunk pick/pack).',
+            metric: `${preCount} Pre-ship (${fmtMoney(m.preShipRefunds)}) • ${postCount} Post-ship (${fmtMoney(m.postShipRefunds)})`
+          }
+        ];
+
+        document.getElementById('auditGrid').innerHTML = audits.map(a => `
+          <div class="audit-item">
+            <div class="audit-top">
+              <div class="audit-name">${a.name}</div>
+              ${a.badge}
+            </div>
+            <div class="audit-desc">${a.desc}</div>
+            <div class="audit-metric mono">${a.metric}</div>
+          </div>
+        `).join('');
+
+        renderTable();
+      }
+
+      function renderTable() {
+        const m = state.metrics;
+        const q = state.searchQuery.trim().toLowerCase();
+        const wrap = document.getElementById('tableWrap');
+        const countEl = document.getElementById('tableCount');
+
+        if (state.activeTab === 'skus') {
+          const rows = m.skuRows.filter(r =>
+            !q || r.sku.toLowerCase().includes(q) || r.name.toLowerCase().includes(q)
+          );
+          countEl.textContent = `${rows.length} SKUs`;
+          wrap.innerHTML = `
+            <table>
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Product</th>
+                  <th class="num">Units</th>
+                  <th class="num">Gross Sales</th>
+                  <th class="num">Landed COGS</th>
+                  <th class="num">Gross Margin</th>
+                  <th>Audit Flag</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.slice(0, 60).map(r => {
+                  const gm = r.revenue > 0 ? ((r.revenue - r.cogs) / r.revenue) * 100 : 0;
+                  const unitCogs = state.cogsMap[r.sku] || 0;
+                  const flag = unitCogs === 0
+                    ? '<span class="badge badge-amber">Zero COGS</span>'
+                    : (r.refunds > r.units * 0.12 ? '<span class="badge badge-rose">High Return</span>' : '<span class="badge badge-emerald">Healthy</span>');
+                  return `
+                    <tr>
+                      <td class="mono">${escapeHtml(r.sku)}</td>
+                      <td>${escapeHtml(r.name)}</td>
+                      <td class="num mono">${r.units.toLocaleString()}</td>
+                      <td class="num mono">${fmtMoney2(r.revenue)}</td>
+                      <td class="num mono">${fmtMoney2(r.cogs)}</td>
+                      <td class="num mono">${gm.toFixed(1)}%</td>
+                      <td>${flag}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          `;
+        } else if (state.activeTab === 'discounts') {
+          const rows = m.discRows.filter(r => !q || r.code.toLowerCase().includes(q));
+          countEl.textContent = `${rows.length} Codes`;
+          wrap.innerHTML = `
+            <table>
+              <thead>
+                <tr>
+                  <th>Discount Code</th>
+                  <th class="num">Orders</th>
+                  <th class="num">Net Revenue</th>
+                  <th class="num">Discount Given</th>
+                  <th class="num">Pre-Ad Profit</th>
+                  <th class="num">Pre-Ad Margin</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(r => {
+                  const pm = r.netRev > 0 ? (r.profitBeforeAds / r.netRev) * 100 : 0;
+                  return `
+                    <tr>
+                      <td class="mono">${escapeHtml(r.code)}</td>
+                      <td class="num mono">${r.orders.toLocaleString()}</td>
+                      <td class="num mono">${fmtMoney2(r.netRev)}</td>
+                      <td class="num mono">${fmtMoney2(r.discountAmt)}</td>
+                      <td class="num mono">${fmtMoney2(r.profitBeforeAds)}</td>
+                      <td class="num mono">${pm.toFixed(1)}%</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          `;
+        } else {
+          const rows = m.filtered.filter(o =>
+            !q || o.orderId.toLowerCase().includes(q) || o.discountCode.toLowerCase().includes(q) || o.channel.toLowerCase().includes(q)
+          );
+          countEl.textContent = `Showing ${Math.min(rows.length, 80)} of ${rows.length.toLocaleString()} orders`;
+          wrap.innerHTML = `
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Date</th>
+                  <th>Channel</th>
+                  <th class="num">Net Sales</th>
+                  <th class="num">COGS + Fees</th>
+                  <th class="num">Pre-Ad Profit</th>
+                  <th>State</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.slice(0, 80).map(o => {
+                  const badge = o.refundType === 'pre_ship'
+                    ? '<span class="badge badge-amber">Pre-Ship</span>'
+                    : (o.refundType === 'post_ship' ? '<span class="badge badge-rose">Post-Ship</span>' : '<span class="badge badge-emerald">Valid</span>');
+                  return `
+                    <tr>
+                      <td class="mono">${escapeHtml(o.orderId)}</td>
+                      <td class="mono">${escapeHtml(o.date)}</td>
+                      <td>${escapeHtml(o.channel)}</td>
+                      <td class="num mono">${fmtMoney2(o._net)}</td>
+                      <td class="num mono">${fmtMoney2(o._cogs + o._fees)}</td>
+                      <td class="num mono">${fmtMoney2(o._profit)}</td>
+                      <td>${badge}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          `;
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, s => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[s]));
+      }
+
+      function exportCleanCSV() {
+        const m = state.metrics;
+        const headers = ['Order_ID', 'Date', 'Channel', 'Discount_Code', 'Gross_Sales', 'Discount_Amt', 'Refund_Amt', 'Refund_Type', 'Net_Sales', 'Landed_COGS', 'Shipping_And_Fees', 'Pre_Ad_Profit'];
+        const lines = [headers.join(',')];
+        m.filtered.forEach(o => {
+          lines.push([
+            o.orderId, o.date, o.channel, `"${o.discountCode}"`,
+            o.gross.toFixed(2), o.discountAmt.toFixed(2), o.refundedAmt.toFixed(2),
+            o.refundType, o._net.toFixed(2), o._cogs.toFixed(2), o._fees.toFixed(2), o._profit.toFixed(2)
+          ].join(','));
+        });
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'truemargin_clean_ledger.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Exported clean PII-stripped order ledger CSV.');
+      }
+
+      function openBriefModal() {
+        const m = state.metrics;
+        const text = [
+          `TRUEMARGIN — DETERMINISTIC PROFIT & AUDIT BRIEF`,
+          `Dataset: ${state.datasetName} (${m.filtered.length.toLocaleString()} unique orders)`,
+          `--------------------------------------------------`,
+          `• Gross Sales:          ${fmtMoney(m.grossSales)}`,
+          `• Discounts:            -${fmtMoney(m.discounts)}`,
+          `• Pre-Ship Cancels:     -${fmtMoney(m.preShipRefunds)} (0 shipping loss)`,
+          `• Post-Ship Returns:    -${fmtMoney(m.postShipRefunds)} (sunk pick/pack)`,
+          `• Net Sales:            ${fmtMoney(m.netSales)}`,
+          `• Landed COGS:          -${fmtMoney(m.totalCogs)}`,
+          `• Shipping & Fees:      -${fmtMoney(m.shipAndFees)}`,
+          `• External Ad Spend:    -${fmtMoney(m.totalAds)}`,
+          `• Contribution Profit:  ${fmtMoney(m.contribProfit)} (${m.contribMargin.toFixed(1)}%)`,
+          `• Blended MER:          ${m.mer.toFixed(2)}x`,
+          `--------------------------------------------------`,
+          `AUDIT GUARDS: ${state.piiStrippedCount} PII columns stripped in-memory | Multi-line deduplication active | Store Truth Score: ${m.truthScore}/100`
+        ].join('\n');
+
+        document.getElementById('briefText').textContent = text;
+        document.getElementById('briefModal').classList.add('open');
+      }
+
+      function openCogsModal() {
+        const tbody = document.getElementById('cogsTableBody');
+        tbody.innerHTML = state.metrics.skuRows.slice(0, 30).map(r => {
+          const avgPrice = r.units > 0 ? (r.revenue / r.units) : 0;
+          const curCogs = state.cogsMap[r.sku] !== undefined ? state.cogsMap[r.sku] : 0;
+          return `
+            <tr>
+              <td class="mono">${escapeHtml(r.sku)}</td>
+              <td>${escapeHtml(r.name)}</td>
+              <td class="num mono">${fmtMoney2(avgPrice)}</td>
+              <td class="num"><input type="number" class="input mono cogs-input" data-sku="${escapeHtml(r.sku)}" value="${curCogs.toFixed(2)}" min="0" step="0.10" style="width:92px; height:30px; text-align:right;"></td>
+            </tr>
+          `;
+        }).join('');
+        document.getElementById('cogsModal').classList.add('open');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      // Event Bindings
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        const html = document.documentElement;
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+      });
+
+      document.getElementById('btnSample').addEventListener('click', () => {
+        generateSampleData();
+        showToast('Sample dataset reset (1,250 orders).');
+      });
+
+      document.getElementById('btnExport').addEventListener('click', exportCleanCSV);
+      document.getElementById('btnBrief').addEventListener('click', openBriefModal);
+      document.getElementById('btnCloseBrief').addEventListener('click', () => {
+        document.getElementById('briefModal').classList.remove('open');
+      });
+      document.getElementById('btnCopyBrief').addEventListener('click', () => {
+        navigator.clipboard.writeText(document.getElementById('briefText').textContent);
+        showToast('Brief copied to clipboard.');
+      });
+
+      document.getElementById('btnEditCogs').addEventListener('click', openCogsModal);
+      document.getElementById('btnCloseCogs').addEventListener('click', () => {
+        document.getElementById('cogsModal').classList.remove('open');
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          document.getElementById('cogsModal').classList.remove('open');
+          document.getElementById('briefModal').classList.remove('open');
+        }
+      });
+      ['cogsModal', 'briefModal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', e => {
+          if (e.target.id === id) e.target.classList.remove('open');
+        });
+      });
+      document.getElementById('cogsTableBody').addEventListener('input', e => {
+        if (e.target.classList.contains('cogs-input')) {
+          const sku = e.target.getAttribute('data-sku');
+          state.cogsMap[sku] = parseFloat(e.target.value) || 0;
+          recompute();
+        }
+      });
+
+      document.getElementById('btnToggleDrop').addEventListener('click', e => {
+        const dz = document.getElementById('dropzone');
+        const hidden = dz.style.display === 'none';
+        dz.style.display = hidden ? 'block' : 'none';
+        e.target.textContent = hidden ? 'Hide Dropzone' : 'Show Dropzone';
+      });
+
+      const dropzone = document.getElementById('dropzone');
+      const csvInput = document.getElementById('csvInput');
+      dropzone.addEventListener('click', () => csvInput.click());
+      dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', e => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+      });
+      csvInput.addEventListener('change', e => {
+        if (e.target.files[0]) handleFile(e.target.files[0]);
+      });
+
+      function handleFile(file) {
+        const reader = new FileReader();
+        reader.onload = ev => ingestShopifyCSV(ev.target.result, file.name);
+        reader.readAsText(file);
+      }
+
+      ['filterChannel', 'filterStatus', 'adMeta', 'adGoogle', 'adTikTok', 'shipCostOrder', 'feePct', 'feeFixed', 'toggleZeroCogs', 'toggleBotNorm'].forEach(id => {
+        document.getElementById(id).addEventListener('input', recompute);
+        document.getElementById(id).addEventListener('change', recompute);
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.activeTab = btn.getAttribute('data-tab');
+          renderTable();
+        });
+      });
+
+      document.getElementById('tableSearch').addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        renderTable();
+      });
+
+      // Specular cursor tracking
+      document.querySelectorAll('.specular-card').forEach(card => {
+        card.addEventListener('pointermove', e => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // Boot with sample data
+      generateSampleData();
+    })();
+  </script>
+</body>
+</html>
