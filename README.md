@@ -4,7 +4,9 @@
 > Built to solve what Shopify Sidekick and native Shopify Analytics still miss in late 2026—with zero backend, zero API tokens, and zero customer PII leaving your browser.
 
 **Live App (GitHub Pages):** https://haroldjpcastro.github.io/truemargin-shopify-audit/  
-**Live App (Google Apps Script Mirror):** https://script.google.com/macros/s/AKfycbyjNY33jSha-AC87jCEfj1p3zKi_Jxr_fYKBTqBmib8h6mM5T1otrQar89HPWuTr1g_/exec
+**Live App (Google Apps Script Mirror):** https://script.google.com/macros/s/AKfycbyjNY33jSha-AC87jCEfj1p3zKi_Jxr_fYKBTqBmib8h6mM5T1otrQar89HPWuTr1g_/exec  
+**Canonical Guide & Example:** https://haroldjpcastro.github.io/tools/truemargin/  
+**Portfolio:** https://haroldjpcastro.github.io/
 
 ---
 
@@ -26,3 +28,10 @@ Shopify's 2026 Editions made native Q&A and basic ShopifyQL charts table stakes,
 - **Deterministic Contribution Waterfall**: Gross Sales → Discounts → Pre-Ship Cancels → Post-Ship Returns → Net Sales → Landed COGS → Shipping & Fees → External Ad Spend → True Contribution Profit.
 - **Forensic Ledgers & Morning Brief**: Filter by channel or order state, inspect SKU unit economics and discount code erosion, copy a Slack/executive **Morning Brief**, and export a clean PII-stripped CSV.
 - **Dark & Light Mode**: Responsive across Desktop, Mobile Portrait, and Mobile Landscape.
+
+---
+
+## Limitations & Notes
+- GitHub Pages is the preferred canonical discovery URL; the Apps Script URL above is an optional mirror.
+- External ad spend, fulfillment, payment fees, and dated SKU COGS overrides are supplied by the operator rather than pulled via live API tokens.
+- Compare against [Shopify's native profit reports](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/profit-reports) for store-native reporting; TrueMargin focuses on browser-local contribution margin reconciliation from CSV exports.
